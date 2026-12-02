@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+{% block title %}Toutes les soirees{% endblock %}
+
+{% block body %}
+
+<h1>La liste des soirees</h1>
+
+{% if soirees is empty %}
+    <p>Aucune soiree trouvée</p>
+{% else %}
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Date et heure</th>
+                <th>Nombre de participants max</th>
+                <th>Place disponible</th>
+                <th>Jeu</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for soiree in soirees %}
+                <tr>
+                    <td>{{ soiree.nomSoiree }}</td>
+                    <td>{{ soiree.dateSoiree|date('d/m/Y H:i') }}</td>
+                    <td>{{ soiree.maxParticipants }}</td>
+                    <td>{{ soiree.maxParticipants - soiree.nbReservations() }}</td>
+                    {% for jeu in jeux %}
+                        {% if soiree.getEstjoue().getId() == jeu.id %}
+                            <td>{{ jeu.titre }}</td>
+                        {% endif %}
+                    {% endfor %}
+                    <td>
+                        <form action="{{ path('app_reservation', {'id': soiree.id}) }}" method="POST">
+                            <input type="hidden" name="_token" value="{{ csrf_token('reserver_' ~ soiree.id) }}">
+                            <button type="submit">Réserver</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tout les jeux{% endblock %}
+
+{% block body %}
+
+<h1>La liste des jeux</h1>
+
+{% if jeux is empty %}
+    <p>Aucun jeu trouvé</p>
+{% else %}
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Descritpion</th>
+                <th>Nombre de joueurs</th>
+                <th>Durée moyenne</th>
+                <th>Age minimum</th>
+                <th>Catégorie</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for jeu in jeux %}
+                <tr>
+                    <td>{{ jeu.titre }}</td>
+                    <td>{{ jeu.description }}</td>
+                    <td>{{ jeu.nbJoueurs }}</td>
+                    <td>{{ jeu.dureeMoyenne }}</td>
+                    <td>{{ jeu.ageMinimum }}</td>
+                    {% for categorie in categories %}
+                        {% if jeu.getIdCategorie() == categorie.id %}
+                            <td>{{ categorie.nomCategorie }}</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}
